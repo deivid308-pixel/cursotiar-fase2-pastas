@@ -1,0 +1,37 @@
+
+{
+  "version": 1,
+  "author": "Deivid",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -40, "left": 300, "attrs": { "temperature": "24", "humidity": "35" } },
+    { "type": "wokwi-ldr-sensor", "id": "ldr", "top": 80, "left": 300, "attrs": { "analogPin": "34" } },
+    { "type": "wokwi-relay-module", "id": "relay", "top": -40, "left": 520, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btnN", "top": 160, "left": 480, "attrs": { "label": "N" } },
+    { "type": "wokwi-pushbutton", "id": "btnP", "top": 200, "left": 480, "attrs": { "label": "P" } },
+    { "type": "wokwi-pushbutton", "id": "btnK", "top": 240, "left": 480, "attrs": { "label": "K" } }
+  ],
+  "connections": [
+    [ "dht:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "dht:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "dht:SDA", "esp:27", "green", [ "h0" ] ],
+
+    [ "ldr:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "ldr:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "ldr:OUT", "esp:34", "yellow", [ "h0" ] ],
+
+    [ "relay:VCC", "esp:5V", "red", [ "h0" ] ],
+    [ "relay:GND", "esp:GND.3", "black", [ "h0" ] ],
+    [ "relay:IN", "esp:23", "green", [ "h0" ] ],
+
+    [ "btnN:1.l", "esp:14", "blue", [ "h0" ] ],
+    [ "btnN:2.l", "esp:GND.1", "black", [ "h0" ] ],
+
+    [ "btnP:1.l", "esp:12", "blue", [ "h0" ] ],
+    [ "btnP:2.l", "esp:GND.1", "black", [ "h0" ] ],
+
+    [ "btnK:1.l", "esp:13", "blue", [ "h0" ] ],
+    [ "btnK:2.l", "esp:GND.1", "black", [ "h0" ] ]
+  ]
+}
